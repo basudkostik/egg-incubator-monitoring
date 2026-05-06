@@ -1,4 +1,4 @@
-# Eggman `iotside` (single-root project)
+
 
 This is the **single folder** version of the project. You can delete `iot-smart-egg-incubator/` after this—everything needed is here.
 
@@ -15,7 +15,7 @@ iotside/
 
 ## Quick start (host services)
 
-From this folder (`eggman/iotside/`):
+From this folder (`iotside/`):
 
 ### 1) Start infrastructure
 
