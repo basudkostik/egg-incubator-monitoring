@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incubator UI</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <main class="screen">
+    <header class="topbar">
+      <h1>Egg Incubator</h1>
+      <div class="topic-hint">
+        MQTT: <code>incubator/control/heater</code> | <code>incubator/control/humidifier</code>
+      </div>
+      <div class="topic-hint">
+        Connection: <span id="mqttStatus">MQTT disconnected</span>
+      </div>
+    </header>
+
+    <section class="layout">
+      <div class="incubator-card pixel-border">
+        <h2>Incubator Chamber</h2>
+        <div class="incubator-scene">
+          <div class="straw-bed">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="egg"></div>
+        </div>
+      </div>
+
+      <aside class="panel-stack">
+        <div class="metric-panel pixel-border">
+          <h3>Temperature</h3>
+          <p class="metric-value"><span id="tempValue">37.4</span><span class="unit">C</span></p>
+          <p class="metric-meta" id="heatStatus">Heat OFF</p>
+        </div>
+        <div class="metric-panel pixel-border">
+          <h3>Humidity</h3>
+          <p class="metric-value"><span id="humidityValue">59</span><span class="unit">%</span></p>
+          <p class="metric-meta" id="humidStatus">Humid OFF</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="actuators">
+      <article class="actuator pixel-border" id="acActuator">
+        <h3>Air Conditioner / Heater</h3>
+        <div class="machine ac-unit">
+          <div class="fan"></div>
+          <div class="air-flow" id="heatFlow"></div>
+        </div>
+        <p class="caption" id="acCaption">Heat OFF (cold air)</p>
+      </article>
+
+      <article class="actuator pixel-border" id="humidifierActuator">
+        <h3>Humidifier</h3>
+        <div class="machine humidifier-unit">
+          <div class="tank"></div>
+          <div class="mist" id="mistFlow"></div>
+        </div>
+        <p class="caption" id="humidifierCaption">Humid OFF</p>
+      </article>
+    </section>
+
+    <section class="log-section pixel-border">
+      <h3>System Logs</h3>
+      <div id="logTerminal" class="log-terminal"></div>
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="./ui.js"></script>
+</body>
+
+</html>

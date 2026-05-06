@@ -1,0 +1,32 @@
+Terminal 1  — infrastructure (START FIRST)
+cd iotside
+docker compose up -d
+docker compose ps
+  → Verify all 5 containers are running: mosquitto, kafka, zookeeper, kafdrop, influxdb
+
+Terminal 2 — kafka-bridge
+cd kafka-bridge
+npm install
+npm start
+  → Should see: [MQTT] Connected to broker + [KAFKA] Producer connected
+
+Terminal 3 — decision-engine
+cd decision-engine
+npm install
+npm start
+  → Should see: [ENGINE] Connected to MQTT broker + [ENGINE] Subscribed to sensor and status topics
+
+Terminal 4 — Wokwi ESP32 simulation (START LAST)
+  → Open VS Code → Start Wokwi simulation
+  → Check Serial Monitor for WiFi/MQTT connection status
+  → LEDs should blink 3 times at boot (hardware test)
+  → If WiFi/MQTT connects, LEDs should stay on after decision engine responds
+
+Terminal 5 — UI Server
+cd ui
+npm start
+  → Should see: UI Server running at http://localhost:3000
+  → Access the UI at http://localhost:3000
+
+Kafdrop UI — http://localhost:9000
+  → Check Kafka topics for messages
